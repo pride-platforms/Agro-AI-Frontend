@@ -22,8 +22,9 @@ The workflow in `.github/workflows/deploy-pages.yml` builds and publishes the
 Vite `dist` output whenever changes are pushed to `main`. In repository
 Settings → Pages, set the build and deployment source to **GitHub Actions**.
 
-Set the repository Actions variable `VITE_API_URL` to the backend's public
-origin so AI chat and weather requests reach the Express server.
+The Pages build uses `https://agro-ai-backend-smvp.onrender.com` for AI chat and
+weather requests. Set the repository Actions variable `VITE_API_URL` only if
+you need to override that backend origin.
 
 ## Configure another deployment
 
