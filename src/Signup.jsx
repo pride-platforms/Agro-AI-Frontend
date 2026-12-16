@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  sendEmailVerification,
+  updateProfile,
+} from "firebase/auth";
 import { auth } from "./firebase";
 import { getAuthErrorMessage } from "./authErrors";
 import AuthShell, { AuthField } from "./AuthShell";
@@ -34,6 +38,7 @@ function Signup({ onSwitchToLogin }) {
     try {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(credential.user, { displayName: name.trim() });
+      await sendEmailVerification(credential.user);
     } catch (err) {
       console.error("Signup error:", err.code, err.message);
       setError(getAuthErrorMessage(err));

@@ -56,11 +56,12 @@ export function useWeatherAnalysis(context) {
     const stored = loadJSON(ANALYSIS_KEY);
 
     if (stored?.fingerprint === context) {
-      setSaved(stored);
-      return;
+      const timer = window.setTimeout(() => setSaved(stored), 0);
+      return () => window.clearTimeout(timer);
     }
 
-    requestAnalysis(context);
+    const timer = window.setTimeout(() => requestAnalysis(context), 0);
+    return () => window.clearTimeout(timer);
   }, [context, requestAnalysis]);
 
   const retry = useCallback(() => {

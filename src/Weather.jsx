@@ -289,7 +289,12 @@ function Weather({ setPage }) {
   useEffect(() => {
     if (selectedLocation?.source === "search") return;
 
-    detectLocation({ silent: Boolean(selectedLocation) });
+    const timer = window.setTimeout(
+      () => detectLocation({ silent: Boolean(selectedLocation) }),
+      0
+    );
+
+    return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -298,14 +303,24 @@ function Weather({ setPage }) {
     if (!selectedLocation) return;
 
     let cancelled = false;
+    let cachedUpdateTimer;
     const requestedKey = getLocationKey(selectedLocation);
     const cached = loadCachedWeather(selectedLocation);
 
     if (cached) {
-      setWeatherEntry({ locationKey: cached.locationKey, data: cached.data });
+      cachedUpdateTimer = window.setTimeout(() => {
+        if (!cancelled) {
+          setWeatherEntry({ locationKey: cached.locationKey, data: cached.data });
+        }
+      }, 0);
 
       const cacheIsFresh = Date.now() - cached.savedAt < WEATHER_CACHE_TIME;
-      if (cacheIsFresh) return;
+      if (cacheIsFresh) {
+        return () => {
+          cancelled = true;
+          window.clearTimeout(cachedUpdateTimer);
+        };
+      }
     }
 
     async function refreshWeather() {
@@ -337,6 +352,7 @@ function Weather({ setPage }) {
 
     return () => {
       cancelled = true;
+      window.clearTimeout(cachedUpdateTimer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locationKey]);

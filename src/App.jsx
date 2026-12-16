@@ -1,6 +1,7 @@
 
 import Login from "./Login";
 import Signup from "./Signup";
+import EmailVerification from "./EmailVerification";
 import { auth, db } from "./firebase";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useCallback, useEffect, useReducer, useState } from "react";
@@ -126,8 +127,6 @@ function App() {
 
   const surfaceColor = darkMode ? "#181818" : "#FFFFFF";
   const cardColor = darkMode ? "#212121" : "#FFFFFF";
-  const borderColor = darkMode ? "#303030" : "#E1EAE2";
-
   const accentColor = "#2E7D32";
 
   // SAVE THEME PREFERENCE
@@ -148,8 +147,6 @@ function App() {
     function updateSystemTheme(event) {
       setSystemDark(event.matches);
     }
-
-    setSystemDark(media.matches);
 
     if (media.addEventListener) {
       media.addEventListener("change", updateSystemTheme);
@@ -323,19 +320,10 @@ function App() {
 
   // AUTHENTICATION
   if (!user) {
-    if (authPage === "phone") {
-      return <PhoneLogin onBack={() => setAuthPage("login")} />;
-    }
-
-    if (authPage === "emailCode") {
-      return <EmailCodeLogin onBack={() => setAuthPage("login")} />;
-    }
-
     if (authPage === "signup") {
       return (
         <Signup
           onSwitchToLogin={() => setAuthPage("login")}
-          onChooseMethod={setAuthPage}
         />
       );
     }
@@ -343,7 +331,6 @@ function App() {
     return (
       <Login
         onSwitchToSignup={() => setAuthPage("signup")}
-        onChooseMethod={setAuthPage}
       />
     );
   }
@@ -1028,6 +1015,7 @@ function getChatTime(chat) {
 function RecentChats({ user, secondaryText, darkMode, onOpenChat }) {
   const [chats, setChats] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [now] = useState(() => Date.now());
 
   useEffect(() => {
     let active = true;
@@ -1097,7 +1085,7 @@ function RecentChats({ user, secondaryText, darkMode, onOpenChat }) {
 
     if (Number.isNaN(date.getTime())) return "";
 
-    const diffMs = Date.now() - date.getTime();
+    const diffMs = now - date.getTime();
     const diffMins = Math.floor(diffMs / 60000);
 
     if (diffMins < 1) return "Just now";

@@ -29,7 +29,9 @@ export async function askAgroAI({ message, history = [], image = null }) {
     return data.reply;
   } catch (error) {
     if (error.name === "AbortError") {
-      throw new Error("The AI request timed out. Please try again.");
+      throw new Error("The AI request timed out. Please try again.", {
+        cause: error,
+      });
     }
     throw error;
   } finally {

@@ -190,3 +190,39 @@
   color: #b0bdb3;
   font-size: 11px;
 }
+
+.verification-copy {
+  margin: 0;
+  color: #526357;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.verification-message {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #e8f5e9;
+  color: #226b37;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.verification-secondary {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #e1eae2;
+  border-radius: 12px;
+  background: white;
+  color: #218b45;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.verification-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

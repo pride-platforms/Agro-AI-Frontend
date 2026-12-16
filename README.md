@@ -1,16 +1,34 @@
-# React + Vite
+# Agro AI frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React and Vite frontend for Agro AI. The app uses Firebase Authentication and
+Firestore, and sends AI chat and weather requests to the Express backend in
+[`pride-platforms/Agro-AI`](https://github.com/pride-platforms/Agro-AI).
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Start the backend on port `5000` with its required `GEMINI_API_KEY` configured,
+then run the frontend:
 
-## React Compiler
+```sh
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Vite proxies `/api` requests to `http://127.0.0.1:5000` during development.
 
-## Expanding the ESLint configuration
+## Deploy to GitHub Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The workflow in `.github/workflows/deploy-pages.yml` builds and publishes the
+Vite `dist` output whenever changes are pushed to `main`. In repository
+Settings → Pages, set the build and deployment source to **GitHub Actions**.
+
+Set the repository Actions variable `VITE_API_URL` to the backend's public
+origin so AI chat and weather requests reach the Express server.
+
+## Configure another deployment
+
+Set `VITE_API_URL` to the backend's public origin at frontend build time, for
+example `https://api.example.com`. If it is unset, requests use the same origin
+as the frontend, which requires the hosting platform to proxy `/api` to the
+backend. Do not put backend secrets such as `GEMINI_API_KEY` in frontend
+environment variables.
