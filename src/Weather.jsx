@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 
 import BottomNav from "./BottomNav";
-import WeatherAIPanel from "./WeatherAIPanel";
-import { askAgroAI, fetchWeather } from "./api";
+import { fetchWeather } from "./api";
 import {
   describeLocationError,
   getCurrentCoordinates,
@@ -10,10 +9,8 @@ import {
   searchZambianTowns,
 } from "./locationService";
 import { loadJSON, saveJSON } from "./storage";
-import { useWeatherAnalysis } from "./useWeatherAnalysis";
 import {
   buildFarmingCards,
-  buildWeatherContext,
   displayValue,
   formatDay,
   getLocationKey,
@@ -26,9 +23,7 @@ import "./Weather.css";
 
 const WEATHER_CACHE_KEY = "agro_weather_cache_v2";
 const LOCATION_KEY = "agro_weather_location_v2";
-const AI_CHAT_KEY = "agro_weather_ai_chat_v2";
 const WEATHER_CACHE_TIME = 30 * 60 * 1000;
-const FOLLOW_UP_HISTORY_LIMIT = 12;
 
 // The saved forecast for a place, if we have one for exactly that place.
 function loadCachedWeather(location) {
@@ -36,31 +31,6 @@ function loadCachedWeather(location) {
 
   const cache = loadJSON(WEATHER_CACHE_KEY);
   return cache?.locationKey === getLocationKey(location) ? cache : null;
-}
-
-// Saved chats from older versions used the role "model".
-function loadSavedChat() {
-  const saved = loadJSON(AI_CHAT_KEY, []);
-
-  return saved.map((item) => ({
-    role: item.role === "user" ? "user" : "assistant",
-    text: item.text,
-  }));
-}
-
-// What Agro AI should remember from the conversation so far.
-function buildFollowUpHistory(analysis, chat) {
-  const history = [];
-
-  if (analysis?.reply) {
-    history.push({ role: "assistant", content: analysis.reply });
-  }
-
-  chat.slice(-FOLLOW_UP_HISTORY_LIMIT).forEach((item) => {
-    history.push({ role: item.role, content: item.text });
-  });
-
-  return history;
 }
 
 function WeatherHero({ location, current, forecast, locating, iconError, onIconError, onToggleSearch, searchOpen }) {
@@ -221,7 +191,7 @@ function ForecastList({ forecast }) {
   );
 }
 
-function Weather({ setPage }) {
+function Weather({ setPage, onAskAI }) {
   // Location
   const [selectedLocation, setSelectedLocation] = useState(() => loadJSON(LOCATION_KEY));
   const [searchOpen, setSearchOpen] = useState(false);
@@ -249,25 +219,12 @@ function Weather({ setPage }) {
   const [expandedCard, setExpandedCard] = useState(null);
   const [iconError, setIconError] = useState(false);
 
-  // Agro AI
-  const [aiOpen, setAiOpen] = useState(false);
-  const [aiChat, setAiChat] = useState(loadSavedChat);
-  const [chatLoading, setChatLoading] = useState(false);
-  const [chatError, setChatError] = useState("");
-
-  const weatherContext = buildWeatherContext(selectedLocation, weatherData);
-  const weatherAnalysis = useWeatherAnalysis(weatherContext);
-
-  // Remember the chosen place and the follow-up chat.
+  // Remember the chosen place.
   useEffect(() => {
     if (selectedLocation) saveJSON(LOCATION_KEY, selectedLocation);
   }, [selectedLocation]);
 
-  useEffect(() => {
-    saveJSON(AI_CHAT_KEY, aiChat);
-  }, [aiChat]);
-
-  async function detectLocation({ silent = false, clearChat = false } = {}) {
+  async function detectLocation({ silent = false } = {}) {
     setLocating(true);
     setLocationError("");
 
@@ -276,7 +233,6 @@ function Weather({ setPage }) {
       const place = await reverseGeocode(latitude, longitude);
 
       setSelectedLocation(place);
-      if (clearChat) setAiChat([]);
     } catch (error) {
       if (!silent) setLocationError(describeLocationError(error));
     } finally {
@@ -390,7 +346,6 @@ function Weather({ setPage }) {
 
   function chooseLocation(place) {
     setSelectedLocation({ ...place, source: "search" });
-    setAiChat([]); // the old follow-up chat was about another place
     setSearchQuery("");
     setSearchResults([]);
     setLocationError("");
@@ -399,32 +354,8 @@ function Weather({ setPage }) {
   }
 
   async function useMyLocation() {
-    await detectLocation({ clearChat: true });
+    await detectLocation();
     setSearchOpen(false);
-  }
-
-  async function sendFollowUp(text) {
-    if (!weatherData || chatLoading) return;
-
-    const previousChat = aiChat;
-
-    setAiChat([...previousChat, { role: "user", text }]);
-    setChatLoading(true);
-    setChatError("");
-
-    try {
-      const reply = await askAgroAI({
-        message: `${weatherContext}\n\nFarmer's follow-up question: ${text}`,
-        history: buildFollowUpHistory(weatherAnalysis.analysis, previousChat),
-      });
-
-      setAiChat((chat) => [...chat, { role: "assistant", text: reply }]);
-    } catch (error) {
-      console.error("Weather chat error:", error);
-      setChatError("Unable to reach Agro AI. Check that your backend is running.");
-    } finally {
-      setChatLoading(false);
-    }
   }
 
   const farmingCards = buildFarmingCards(weatherData);
@@ -514,8 +445,10 @@ function Weather({ setPage }) {
         <button
           type="button"
           className="weather-ai-float"
-          aria-label="Open Agro AI weather explanation"
-          onClick={() => setAiOpen(true)}
+          aria-label="Ask Agro AI about this weather"
+          onClick={() => onAskAI(
+            `Please analyze the weather for ${selectedLocation?.name || "my location"} in Zambia and explain what it means for maize farming. Include practical advice about planting, irrigation, and any risks in the forecast.`
+          )}
         >
           <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -534,21 +467,6 @@ function Weather({ setPage }) {
             <path d="M6.293 6.294a3 3 0 0 0-.287-1.098l-.004-.07a3 3 0 0 1 5.968-.543c.05.02.057.01.059 0a3 3 0 0 1 5.968.542l-.004.071a3 3 0 0 0-.287 1.098" />
           </svg>
         </button>
-      )}
-
-      {aiOpen && (
-        <WeatherAIPanel
-          locationName={selectedLocation?.name}
-          analysis={weatherAnalysis.analysis}
-          analysisLoading={weatherAnalysis.loading}
-          analysisError={weatherAnalysis.error}
-          onRetryAnalysis={weatherAnalysis.retry}
-          chat={aiChat}
-          chatLoading={chatLoading}
-          chatError={chatError}
-          onSend={sendFollowUp}
-          onClose={() => setAiOpen(false)}
-        />
       )}
 
       <BottomNav page="weather" setPage={setPage} />

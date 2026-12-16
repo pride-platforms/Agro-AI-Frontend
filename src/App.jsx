@@ -653,6 +653,7 @@ function App() {
       {page === "weather" && (
         <Weather
           setPage={setPage}
+          onAskAI={openAIPrompt}
           darkMode={darkMode}
         />
       )}
