@@ -56,3 +56,34 @@ export async function fetchWeather(latitude, longitude) {
 
   return data;
 }
+
+export async function fetchWeatherForAlerts(latitude, longitude) {
+  try {
+    return await fetchWeather(latitude, longitude);
+  } catch (backendError) {
+    console.warn("Backend weather request failed; loading alert forecast directly:", backendError);
+
+    const params = new URLSearchParams({
+      latitude: String(latitude),
+      longitude: String(longitude),
+      daily: "weather_code,precipitation_sum,precipitation_probability_max",
+      timezone: "auto",
+      forecast_days: "7",
+    });
+    const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+    if (!response.ok) {
+      throw new Error(`Forecast service returned an error (${response.status}).`, {
+        cause: backendError,
+      });
+    }
+
+    const data = await response.json();
+    if (!data.daily?.time?.length) {
+      throw new Error("Forecast service returned incomplete alert data.", {
+        cause: backendError,
+      });
+    }
+
+    return { forecast: data.daily };
+  }
+}

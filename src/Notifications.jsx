@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import BottomNav from "./BottomNav";
-import { fetchWeather } from "./api";
+import { fetchWeatherForAlerts } from "./api";
 import { loadJSON, saveJSON } from "./storage";
 import {
   buildWeatherNotifications,
@@ -61,7 +61,7 @@ function Notifications({ setPage, user, onAskAI }) {
     const results = await Promise.allSettled([
       fetchUserNotifications(user),
       location
-        ? fetchWeather(location.latitude, location.longitude).then((weather) =>
+        ? fetchWeatherForAlerts(location.latitude, location.longitude).then((weather) =>
             buildWeatherNotifications(location, weather)
           )
         : Promise.resolve([]),
@@ -83,8 +83,8 @@ function Notifications({ setPage, user, onAskAI }) {
       console.error("Could not refresh weather alerts:", weatherResult.reason);
     }
 
-    if (serverResult.status === "rejected" && weatherResult.status === "rejected") {
-      setError("Could not load alerts. Check your connection and try again.");
+    if (weatherResult.status === "rejected") {
+      setError("Could not load the weather forecast. Check your connection and try again.");
     } else if (!location) {
       setError("Choose a location on the Weather screen to get local forecast alerts.");
     }
