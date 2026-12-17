@@ -38,6 +38,7 @@ jobs:
         run: npm run build
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL || 'https://agro-ai-backend-smvp.onrender.com' }}
+          VITE_FIREBASE_VAPID_KEY: ${{ vars.VITE_FIREBASE_VAPID_KEY }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

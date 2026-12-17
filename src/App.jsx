@@ -5,6 +5,7 @@ import EmailVerification from "./EmailVerification";
 import { auth, db } from "./firebase";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useCallback, useEffect, useReducer, useState } from "react";
+import { unregisterPushNotifications } from "./pushNotifications";
 
 import AI from "./AI";
 import Weather from "./Weather";
@@ -114,8 +115,6 @@ function App() {
       : false;
   });
 
-  const [farmingNotifications, setFarmingNotifications] = useState(true);
-
   const darkMode =
     themeMode === "dark" ||
     (themeMode === "system" && systemDark);
@@ -198,10 +197,21 @@ function App() {
   }
 
   async function handleSignOut() {
+    let pushUnregisterFailed = false;
+    try {
+      await unregisterPushNotifications(user);
+    } catch (error) {
+      console.warn("Could not remove push notification registration:", error);
+      pushUnregisterFailed = true;
+    }
+
     try {
       await signOut(auth);
       closeDrawer();
       setPage("home");
+      if (pushUnregisterFailed) {
+        alert("You are signed out, but this device's weather alerts could not be removed. Disable notifications after signing back in.");
+      }
     } catch (error) {
       console.error("Sign out error:", error);
       alert("Unable to sign out. Please try again.");
@@ -659,7 +669,11 @@ function App() {
       )}
 
       {page === "notifications" && (
-        <Notifications setPage={setPage} />
+        <Notifications
+          user={user}
+          setPage={setPage}
+          onAskAI={openAIPrompt}
+        />
       )}
 
       {menu && (
@@ -871,26 +885,15 @@ function App() {
                   </p>
                 </div>
 
-                <div style={{
-                  ...settingRowStyle,
-                  borderBottom: darkMode ? "1px solid #303030" : settingRowStyle.borderBottom,
-                }}>
-                  <div>
-                    <div style={settingTitleStyle}>Farming notifications</div>
-
-                    <div style={settingDescriptionStyle}>
-                      Recomended for farming updates.
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => setFarmingNotifications(!farmingNotifications)}
-                    aria-label="Toggle farming notifications"
-                    style={switchStyle(farmingNotifications, darkMode)}
-                  >
-                    <span style={switchKnobStyle()} />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="drawer-button"
+                  onClick={() => navigateTo("notifications")}
+                >
+                  <span className="drawer-icon">🔔</span>
+                  Manage weather alerts
+                  <span style={{ marginLeft: "auto" }}>›</span>
+                </button>
 
                 <div style={{
                   ...drawerDividerStyle,
@@ -1207,34 +1210,6 @@ const settingDescriptionStyle = {
   lineHeight: 1.5,
   marginTop: 4,
 };
-
-function switchStyle(active, darkMode) {
-  return {
-    width: 45,
-    minWidth: 45,
-    height: 25,
-    borderRadius: 20,
-    border: "none",
-    background: active
-      ? darkMode ? "#2E7D32" : "#4CAF50"
-      : darkMode ? "#505050" : "#AAB4AC",
-    padding: 3,
-    cursor: "pointer",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: active ? "flex-end" : "flex-start",
-  };
-}
-
-function switchKnobStyle() {
-  return {
-    width: 19,
-    height: 19,
-    borderRadius: "50%",
-    background: "white",
-    display: "block",
-  };
-}
 
 // BOTTOM NAVIGATION
 function BottomNav({ page, setPage, darkMode }) {

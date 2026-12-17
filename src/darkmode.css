@@ -1,0 +1,113 @@
+:root[data-theme="dark"] .ai-page {
+  background: #101411;
+  color: #edf4ee;
+}
+
+:root[data-theme="dark"] .ai-page .ai-sidebar,
+:root[data-theme="dark"] .ai-page .ai-main,
+:root[data-theme="dark"] .ai-page .ai-header,
+:root[data-theme="dark"] .ai-page .ai-messages,
+:root[data-theme="dark"] .ai-page .ai-composer,
+:root[data-theme="dark"] .ai-page .ai-sidebar-section,
+:root[data-theme="dark"] .ai-page .ai-history {
+  background-color: #171d19;
+  color: #edf4ee;
+}
+
+:root[data-theme="dark"] .ai-page .ai-sidebar,
+:root[data-theme="dark"] .ai-page .ai-sidebar-section,
+:root[data-theme="dark"] .ai-page .ai-header,
+:root[data-theme="dark"] .ai-page .ai-composer {
+  border-color: #303b33;
+}
+
+:root[data-theme="dark"] .ai-page .ai-sidebar-title,
+:root[data-theme="dark"] .ai-page .ai-header-title,
+:root[data-theme="dark"] .ai-page .ai-empty h2,
+:root[data-theme="dark"] .ai-page .ai-reply,
+:root[data-theme="dark"] .ai-page .ai-reply strong,
+:root[data-theme="dark"] .ai-page .ai-reply h4 {
+  color: #edf4ee;
+}
+
+:root[data-theme="dark"] .ai-page .ai-header-subtitle,
+:root[data-theme="dark"] .ai-page .ai-sidebar-label,
+:root[data-theme="dark"] .ai-page .ai-history-time,
+:root[data-theme="dark"] .ai-page .ai-empty p,
+:root[data-theme="dark"] .ai-page .ai-choices-hint,
+:root[data-theme="dark"] .ai-page .ai-reply-photo figcaption {
+  color: #a4b2a7;
+}
+
+:root[data-theme="dark"] .ai-page .ai-quick-button,
+:root[data-theme="dark"] .ai-page .ai-history-item,
+:root[data-theme="dark"] .ai-page .ai-history-item.active,
+:root[data-theme="dark"] .ai-page .ai-new-chat-wide,
+:root[data-theme="dark"] .ai-page .ai-new-chat-small,
+:root[data-theme="dark"] .ai-page .ai-choice,
+:root[data-theme="dark"] .ai-page .ai-starters button,
+:root[data-theme="dark"] .ai-page .ai-composer-form textarea,
+:root[data-theme="dark"] .ai-page .ai-composer-form input {
+  border-color: #37463a;
+  background: #202821;
+  color: #e8f1ea;
+}
+
+:root[data-theme="dark"] .ai-page .ai-bubble.assistant {
+  color: #e8f1ea;
+}
+
+:root[data-theme="dark"] .ai-page .ai-reply-actions button {
+  color: #a4b2a7;
+}
+
+:root[data-theme="dark"] .ai-page .ai-reply-actions button:active,
+:root[data-theme="dark"] .ai-page .ai-choice:active {
+  background: #26392b;
+}
+
+:root[data-theme="dark"] .notifications-screen {
+  --page-bg: #101411;
+  --surface: #171d19;
+  --card: #1b221d;
+  --border: #303b33;
+  --text: #edf4ee;
+  --text-muted: #a4b2a7;
+  --accent: #58ba72;
+  --accent-soft: #25392a;
+}
+
+:root[data-theme="dark"] .notifications-screen .notifications-error {
+  border-color: #623e35;
+  background: #30221e;
+  color: #ffc0ad;
+}
+
+:root[data-theme="dark"] .notifications-screen .notification-card.warning .notification-icon {
+  background: #3a2b1d;
+}
+
+:root[data-theme="dark"] .notifications-screen .notification-type.warning,
+:root[data-theme="dark"] .notifications-screen .notification-disclaimer {
+  color: #e8b77c;
+}
+
+:root[data-theme="dark"] .ai-page + .bottom-nav,
+:root[data-theme="dark"] .notifications-screen .bottom-nav {
+  border-color: #303b33;
+  background: #171d19;
+}
+
+:root[data-theme="dark"] .ai-page + .bottom-nav .bottom-nav-item,
+:root[data-theme="dark"] .notifications-screen .bottom-nav .bottom-nav-item {
+  color: #a4b2a7;
+}
+
+:root[data-theme="dark"] .ai-page + .bottom-nav .bottom-nav-item.active,
+:root[data-theme="dark"] .notifications-screen .bottom-nav .bottom-nav-item.active {
+  color: #58ba72;
+}
+
+:root[data-theme="dark"] .weather-page {
+  color-scheme: light;
+}

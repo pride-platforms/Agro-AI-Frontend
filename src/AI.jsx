@@ -857,7 +857,7 @@ function AI({
     <>
       <style>{AI_SCREEN_CSS}</style>
 
-      <div className="ai-page">
+      <div className="ai-page themed">
         {isMobile && sidebarOpen && (
           <div className="ai-overlay" onClick={() => setSidebarOpen(false)} />
         )}
