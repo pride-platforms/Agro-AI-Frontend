@@ -17,10 +17,10 @@ const LOCATION_KEY = "agro_weather_location_v2";
 const NOTIFICATION_STATE_KEY = "agro_notification_state_v1";
 
 const ICONS = {
-  rain: "☔",
-  "flood-risk": "⚠",
-  storm: "⛈",
-  ai: "✧",
+  rain:"",
+  "flood-risk": "",
+  storm: "",
+  ai: "",
 };
 
 function getLocalState(uid) {
@@ -219,7 +219,7 @@ function Notifications({ setPage, user, onAskAI }) {
       </header>
 
       <section className="push-card">
-        <span className="push-card-icon">🔔</span>
+        <span className="push-card-icon"></span>
         <div className="push-card-copy">
           <strong>{pushEnabled ? "Push alerts are enabled" : "Get timely farm alerts"}</strong>
           <span>
@@ -329,8 +329,7 @@ function Notifications({ setPage, user, onAskAI }) {
           })}
         </div>
       ) : (
-        <div className="notifications-empty">
-          <div className="notifications-empty-icon">🌱</div>
+        <div className="notifications-empty"</div>
           <h3>{filter === "all" ? "You're all caught up" : "No alerts in this category"}</h3>
           <p>
             {location
