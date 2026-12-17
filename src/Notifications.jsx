@@ -329,7 +329,7 @@ function Notifications({ setPage, user, onAskAI }) {
           })}
         </div>
       ) : (
-        <div className="notifications-empty"</div>
+        <div className="notifications-empty"></div>
           <h3>{filter === "all" ? "You're all caught up" : "No alerts in this category"}</h3>
           <p>
             {location
