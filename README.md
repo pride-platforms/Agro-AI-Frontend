@@ -1,6 +1,6 @@
-# Agro AI frontend
+# Crop AI frontend
 
-React and Vite frontend for Agro AI. The app uses Firebase Authentication and
+React and Vite frontend for Crop AI. The app uses Firebase Authentication and
 Firestore, and sends AI chat and weather requests to the Express backend in
 [`pride-platforms/Agro-AI`](https://github.com/pride-platforms/Agro-AI).
 

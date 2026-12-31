@@ -197,7 +197,7 @@ export function buildFarmingCards(weatherData) {
   ];
 }
 
-// The text sent to Agro AI so it can explain the weather. Returns "" when
+// The text sent to Crop AI so it can explain the weather. Returns "" when
 // there is no weather data yet.
 export function buildWeatherContext(location, weatherData) {
   if (!weatherData) return "";
@@ -220,7 +220,7 @@ Rainfall: ${forecast?.precipitation_sum?.[index] ?? "N/A"} mm`
     .join("\n");
 
   return `
-You are Agro AI, an agricultural intelligence assistant helping farmers in Zambia.
+You are Crop AI, an agricultural intelligence assistant helping farmers in Zambia.
 
 Interpret the following actual weather data for the farmer.
 Explain what the readings mean in practical farming terms.

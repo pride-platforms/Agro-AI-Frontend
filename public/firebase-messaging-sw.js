@@ -15,7 +15,7 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage(({ notification, data = {} }) => {
-  const title = notification?.title || data.title || "Agro AI weather alert";
+  const title = notification?.title || data.title || "Crop AI weather alert";
   const options = {
     body: notification?.body || data.body || "A new farming alert is available.",
     icon: `${self.registration.scope}favicon.svg`,

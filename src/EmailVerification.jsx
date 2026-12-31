@@ -62,7 +62,7 @@ function EmailVerification({ user, onVerified }) {
   return (
     <AuthShell
       title="Verify your email"
-      subtitle="Confirm your email address to continue to Agro AI."
+      subtitle="Confirm your email address to continue to Crop AI."
     >
       <p className="verification-copy">
         We sent a verification link to <strong>{user.email}</strong>. Open the
