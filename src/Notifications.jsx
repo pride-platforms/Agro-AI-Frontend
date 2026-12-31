@@ -199,7 +199,7 @@ function Notifications({ setPage, user, onAskAI }) {
     <div className="notifications-screen themed">
       <header className="notifications-header">
         <div>
-          <p className="notifications-eyebrow">AGRO AI · FARM ALERTS</p>
+          <p className="notifications-eyebrow">CROP AI · FARM ALERTS</p>
           <h1>Notifications</h1>
           <p className="notifications-subtitle">
             {location?.name
@@ -259,7 +259,7 @@ function Notifications({ setPage, user, onAskAI }) {
           ["rain", "Rain"],
           ["flood-risk", "Risk alerts"],
           ["storm", "Storms"],
-          ["ai", "Agro AI"],
+          ["ai", "Crop AI"],
         ].map(([id, label]) => (
           <button
             key={id}
@@ -315,7 +315,7 @@ function Notifications({ setPage, user, onAskAI }) {
                         );
                       }}
                     >
-                      Ask Agro AI
+                      Ask Crop AI
                     </button>
                     {!isRead && (
                       <button type="button" onClick={() => markRead(alert)}>Mark read</button>

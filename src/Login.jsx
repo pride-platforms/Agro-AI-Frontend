@@ -27,7 +27,7 @@ function Login({ onSwitchToSignup }) {
   }
 
   return (
-    <AuthShell title="Welcome Back" subtitle="Sign in to continue to Agro AI">
+    <AuthShell title="Welcome Back" subtitle="Sign in to continue to Crop AI">
       <form onSubmit={handleSubmit}>
         <AuthField
           label="Email Address"

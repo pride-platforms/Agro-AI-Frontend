@@ -48,7 +48,7 @@ function Signup({ onSwitchToLogin }) {
   }
 
   return (
-    <AuthShell title="Create Account" subtitle="Join Agro AI and grow smarter.">
+    <AuthShell title="Create Account" subtitle="Join Crop AI and grow smarter.">
       <form onSubmit={handleSubmit}>
         <AuthField
           label="Full Name"

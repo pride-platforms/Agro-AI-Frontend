@@ -42,7 +42,7 @@ function MessageActions({ text }) {
   async function handleShare() {
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Agro AI", text });
+        await navigator.share({ title: "Crop AI", text });
       } else {
         await navigator.clipboard.writeText(text);
         alert("Sharing is unavailable. Response copied instead.");
@@ -121,7 +121,7 @@ function ChatMessages({ messages, waiting, typingId, typingText, containerRef })
 
           {waiting && (
             <div className="ai-message-row assistant">
-              <div className="ai-bubble assistant waiting">Agro AI is preparing your answer...</div>
+              <div className="ai-bubble assistant waiting">Crop AI is preparing your answer...</div>
             </div>
           )}
         </div>

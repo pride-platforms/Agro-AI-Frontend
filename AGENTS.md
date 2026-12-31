@@ -1,8 +1,8 @@
-Agro AI – Project Instructions
+Crop AI – Project Instructions
 
 Project Overview
 
-Agro AI is a smart agriculture platform focused on helping farmers in Zambia, particularly maize farmers.
+Crop AI is a smart agriculture platform focused on helping farmers in Zambia, particularly maize farmers.
 
 Technology Stack
 
@@ -35,4 +35,4 @@ Development Rules
 
 Important
 
-Agro AI is an ongoing project. Always build on the existing implementation rather than creating a completely new application.
+Crop AI is an ongoing project. Always build on the existing implementation rather than creating a completely new application.

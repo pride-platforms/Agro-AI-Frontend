@@ -72,7 +72,7 @@ function ChatComposer({ draft, onDraftChange, image, onPickImage, onRemoveImage,
             ref={textareaRef}
             rows={1}
             value={draft}
-            placeholder="Ask Agro AI anything..."
+            placeholder="Ask Crop AI anything..."
             disabled={disabled}
             onChange={(event) => onDraftChange(event.target.value)}
             onKeyDown={handleKeyDown}

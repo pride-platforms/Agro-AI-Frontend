@@ -276,7 +276,7 @@ function App() {
           fontWeight: 800,
           margin: 0
         }}>
-          AGRO <span style={{ color: accentColor }}>AI</span>
+          CROP <span style={{ color: accentColor }}>AI</span>
         </h1>
 
         <p style={{ color: secondaryText, fontSize: "13px" }}>
@@ -564,7 +564,7 @@ function App() {
               margin: 0,
               letterSpacing: "-1px",
             }}>
-              AGRO
+              CROP
               <span style={{
                 background: darkMode ? "#303030" : "#E8F5E9",
                 color: darkMode ? "#2E7D32" : "#2E7D32",
@@ -711,7 +711,7 @@ function App() {
             }}>
               <div>
                 <div style={{ fontSize: 23, fontWeight: 800 }}>
-                  AGRO <span style={{ color: accentColor }}>AI</span>
+                  CROP <span style={{ color: accentColor }}>AI</span>
                 </div>
 
                 <div style={{
@@ -746,7 +746,7 @@ function App() {
                 </button>
 
                 <button className="drawer-button" onClick={() => openAIPrompt("How can you help me with farming?")}>
-                  <span className="drawer-icon">✧</span> Ask Agro AI
+                  <span className="drawer-icon">✧</span> Ask Crop AI
                 </button>
 
                 <button className="drawer-button" onClick={() => navigateTo("weather")}>
@@ -836,7 +836,7 @@ function App() {
                   color: secondaryText,
                   marginBottom: 22,
                 }}>
-                  Personalise your Agro AI experience.
+                  Personalise your Crop AI experience.
                 </p>
 
                 <div style={{
@@ -848,7 +848,7 @@ function App() {
                     <div style={settingTitleStyle}>Appearance</div>
 
                     <div style={settingDescriptionStyle}>
-                      Choose how Agro AI looks on your device.
+                      Choose how Crop AI looks on your device.
                     </div>
                   </div>
 
@@ -881,7 +881,7 @@ function App() {
                       ? `Following your phone's ${
                           systemDark ? "dark" : "light"
                         } appearance.`
-                      : `Agro AI is using ${themeMode} appearance.`}
+                      : `Crop AI is using ${themeMode} appearance.`}
                   </p>
                 </div>
 
@@ -953,12 +953,12 @@ function App() {
                   color: secondaryText,
                   marginBottom: 20,
                 }}>
-                  Explore more of Agro AI.
+                  Explore more of Crop AI.
                 </p>
 
-                <button className="drawer-button" onClick={() => openAIPrompt("Tell me about the features of Agro AI.")}>
+                <button className="drawer-button" onClick={() => openAIPrompt("Tell me about the features of Crop AI.")}>
                   <span className="drawer-icon">✧</span>
-                  Explore Agro AI
+                  Explore Crop AI
                 </button>
 
                 <button className="drawer-button" onClick={() => openAIPrompt("Give me some general farming tips for maize farmers in Zambia.")}>
@@ -983,7 +983,7 @@ function App() {
                   border: darkMode ? "1px solid #303030" : "none",
                 }}>
                   <div style={{ fontWeight: 800, fontSize: 15 }}>
-                    About Agro AI
+                    About Crop AI
                   </div>
 
                   <p style={{
@@ -991,7 +991,7 @@ function App() {
                     lineHeight: 1.6,
                     color: secondaryText,
                   }}>
-                    Agro AI helps farmers make informed decisions using
+                    Crop AI helps farmers make informed decisions using
                     weather information and AI-powered farming assistance.
                   </p>
                 </div>

@@ -394,7 +394,7 @@ function MessageActions({ text }) {
   async function handleShare() {
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Agro AI", text: removeMarkdown(text) });
+        await navigator.share({ title: "Crop AI", text: removeMarkdown(text) });
       } else {
         await navigator.clipboard.writeText(removeMarkdown(text));
         alert("Sharing is unavailable. Response copied instead.");
@@ -510,7 +510,7 @@ function AssistantMessage({ message, typing, typingText, showChoices, onChoose }
 
 function ThinkingDots() {
   return (
-    <div className="ai-thinking" role="status" aria-label="Agro AI is preparing your answer">
+    <div className="ai-thinking" role="status" aria-label="Crop AI is preparing your answer">
       <span />
       <span />
       <span />
@@ -784,14 +784,14 @@ function AI({
       const message = await addWeatherToMessage(text || IMAGE_ONLY_MESSAGE);
       reply = await askAgroAI({ message: withDisplayRules(message), history, image });
     } catch (error) {
-      console.error("Agro AI error:", error);
+      console.error("Crop AI error:", error);
 
       setMessages((previous) => [
         ...previous,
         {
           id: `error-${Date.now()}`,
           role: "assistant",
-          text: `Agro AI error: ${error.message || "An unknown error occurred."}`,
+          text: `Crop AI error: ${error.message || "An unknown error occurred."}`,
           error: true,
         },
       ]);
@@ -890,7 +890,7 @@ function AI({
               </button>
 
               <div>
-                <div className="ai-header-title">Agro AI</div>
+                <div className="ai-header-title">Crop AI</div>
                 <div className="ai-header-subtitle">Your farming assistant</div>
               </div>
             </div>

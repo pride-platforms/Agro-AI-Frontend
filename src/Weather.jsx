@@ -296,7 +296,7 @@ function Weather({ setPage, onAskAI }) {
 
         if (!cancelled) {
           setWeatherError(
-            "Unable to refresh weather. Check that your Agro AI backend is running."
+            "Unable to refresh weather. Check that your Crop AI backend is running."
           );
         }
       } finally {
@@ -445,7 +445,7 @@ function Weather({ setPage, onAskAI }) {
         <button
           type="button"
           className="weather-ai-float"
-          aria-label="Ask Agro AI about this weather"
+          aria-label="Ask Crop AI about this weather"
           onClick={() => onAskAI(
             `Please analyze the weather for ${selectedLocation?.name || "my location"} in Zambia and explain what it means for maize farming. Include practical advice about planting, irrigation, and any risks in the forecast.`
           )}

@@ -100,7 +100,7 @@ function HomeScreen({ user, setPage, onOpenMenu, onAskAI, onOpenChat }) {
         </button>
 
         <p className="home-logo">
-          AGRO <span>AI</span>
+          CROP <span>AI</span>
         </p>
       </header>
 

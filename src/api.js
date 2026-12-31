@@ -2,7 +2,7 @@ import { API_URL } from "./config";
 
 const CHAT_TIMEOUT_MS = 100000;
 
-// Sends a message to Agro AI and returns the reply text.
+// Sends a message to Crop AI and returns the reply text.
 // history is a list of { role: "user" | "assistant", content: string }.
 export async function askAgroAI({ message, history = [], image = null }) {
   const controller = new AbortController();

@@ -27,7 +27,7 @@ function MenuView({ user, onNavigate, onAskAI, onShowView }) {
 
       <DrawerButton icon="⌂" onClick={() => onNavigate("home")}>Home</DrawerButton>
       <DrawerButton icon="✧" onClick={() => onAskAI("How can you help me with farming?")}>
-        Ask Agro AI
+        Ask Crop AI
       </DrawerButton>
       <DrawerButton icon="☁" onClick={() => onNavigate("weather")}>Weather</DrawerButton>
       <DrawerButton icon="♧" onClick={() => onNavigate("notifications")}>
@@ -68,7 +68,7 @@ function SettingsView({
   const themeDescription =
     themeMode === "system"
       ? `Following your phone's ${systemDark ? "dark" : "light"} appearance.`
-      : `Agro AI is using ${themeMode} appearance.`;
+      : `Crop AI is using ${themeMode} appearance.`;
 
   return (
     <>
@@ -77,11 +77,11 @@ function SettingsView({
       </button>
 
       <h2 className="drawer-title">Settings</h2>
-      <p className="drawer-subtitle">Personalise your Agro AI experience.</p>
+      <p className="drawer-subtitle">Personalise your Crop AI experience.</p>
 
       <div className="setting-row stacked">
         <div className="setting-title">Appearance</div>
-        <div className="setting-description">Choose how Agro AI looks on your device.</div>
+        <div className="setting-description">Choose how Crop AI looks on your device.</div>
 
         <div className="theme-options">
           {THEME_OPTIONS.map((option) => (
@@ -142,10 +142,10 @@ function MoreView({ onNavigate, onAskAI, onBack }) {
       </button>
 
       <h2 className="drawer-title">More</h2>
-      <p className="drawer-subtitle">Explore more of Agro AI.</p>
+      <p className="drawer-subtitle">Explore more of Crop AI.</p>
 
-      <DrawerButton icon="✧" onClick={() => onAskAI("Tell me about the features of Agro AI.")}>
-        Explore Agro AI
+      <DrawerButton icon="✧" onClick={() => onAskAI("Tell me about the features of Crop AI.")}>
+        Explore Crop AI
       </DrawerButton>
       <DrawerButton
         icon="🌱"
@@ -160,9 +160,9 @@ function MoreView({ onNavigate, onAskAI, onBack }) {
       <div className="drawer-divider" />
 
       <div className="drawer-about">
-        <div className="drawer-about-title">About Agro AI</div>
+        <div className="drawer-about-title">About Crop AI</div>
         <p>
-          Agro AI helps farmers make informed decisions using weather information and
+          Crop AI helps farmers make informed decisions using weather information and
           AI-powered farming assistance.
         </p>
       </div>
@@ -194,7 +194,7 @@ function Drawer({
         <div className="drawer-header">
           <div>
             <div className="drawer-brand">
-              AGRO <span>AI</span>
+              CROP <span>AI</span>
             </div>
             <div className="drawer-tagline">Your farming companion</div>
           </div>
